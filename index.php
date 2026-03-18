@@ -72,7 +72,7 @@ echo $versao;
 //10
 function gerarCupom()
 {
-    $cupom = "<br>O seu cupom é: " . rand(1000, 9999)."<br>";
+    $cupom = "<br>O seu cupom é: " . rand(1000, 9999) . "<br>";
     return $cupom;
 }
 echo gerarCupom();
@@ -87,7 +87,40 @@ if (checarStatus()) {
     echo "Erro";
 }
 //12
-function retornarConfig(){
-    return "<br>".date_default_timezone_get();
+function retornarConfig()
+{
+    return "<br>" . date_default_timezone_get();
 }
 echo retornarConfig();
+//13
+function verificarIdade($idade)
+{
+    return 2026 - $idade;
+}
+$idade = verificarIdade(2009);
+echo "<br>Você tem $idade anos";
+//14
+function calcularDesconto($valor, $desconto)
+{
+    return $valor - (($valor / 100) * $desconto);
+}
+$novoValor = number_format(calcularDesconto(200, 15), 2, ",", ".");
+echo "<br>O novo valor é R$$novoValor";
+//15
+function verificarEmail($email)
+{
+    if (str_contains($email, "@")) {
+        return "true";
+    } else {
+        return "false";
+    }
+}
+$verificacao = verificarEmail("X@x.com");
+echo "<br>E-mail existe? $verificacao";
+//16
+function converterTemperatura($celsius){
+    return ($celsius*1.8)+32;
+}
+$celsius = 20;
+$f = converterTemperatura($celsius);
+echo "<br>$celsius °C é $f °F";
